@@ -1,0 +1,228 @@
+# Neovim Guide — Physics2D
+
+Quick reference for your Neovim setup. **Leader key is `Space`.**
+
+## Project Keybindings
+
+| Key | Mode | Action |
+|-----|------|--------|
+| `<leader>e` | Normal | Toggle file tree sidebar |
+| `<leader>E` | Normal | Find current file in tree |
+| `<leader>b` | Normal | Build project (`cmake --build build --parallel`) |
+| `<leader>ff` | Normal | Find files (fuzzy search) |
+| `<leader>fg` | Normal | Search text in project (grep) |
+| `<leader>fb` | Normal | List open buffers |
+| `<leader>fs` | Normal | Search symbols in current file (LSP) |
+| `<leader>w` | Normal | Save file |
+| `<leader>q` | Normal | Quit |
+| `<leader>f` | Normal | Format current file (LSP) |
+| `<leader>rn` | Normal | Rename symbol under cursor (LSP) |
+| `<leader>ca` | Normal | Code action at cursor (LSP) |
+| `<leader>dl` | Normal | Send diagnostics to location list |
+| `Ctrl-h/j/k/l` | Normal | Move between window splits |
+| `[d` / `]d` | Normal | Previous / next diagnostic |
+| `gd` | Normal | Go to definition |
+| `gr` | Normal | Show references |
+| `K` | Normal | Hover documentation |
+
+---
+
+## Essential Vim Commands
+
+### Modes
+
+| Key | Mode |
+|-----|------|
+| `Esc` | Return to Normal mode from anywhere |
+| `i` | Insert before cursor |
+| `a` | Insert after cursor |
+| `o` | New line below, enter Insert |
+| `v` | Visual mode (select text) |
+| `V` | Visual line mode (select lines) |
+| `Ctrl-v` | Visual block mode (select columns) |
+
+### Moving Around
+
+| Key | Action |
+|-----|--------|
+| `h` `j` `k` `l` | Left / Down / Up / Right |
+| `w` | Jump to start of next word |
+| `b` | Jump to start of previous word |
+| `0` | Jump to start of line |
+| `$` | Jump to end of line |
+| `gg` | Jump to top of file |
+| `G` | Jump to bottom of file |
+| `Ctrl-d` | Scroll down half page |
+| `Ctrl-u` | Scroll up half page |
+| `%` | Jump to matching bracket |
+| `f{char}` | Jump to next occurrence of `char` in line |
+
+### Editing
+
+| Key | Action |
+|-----|--------|
+| `x` | Delete character under cursor |
+| `dd` | Delete entire line |
+| `D` | Delete from cursor to end of line |
+| `dw` | Delete word |
+| `u` | Undo |
+| `Ctrl-r` | Redo |
+| `yy` | Copy (yank) line |
+| `yw` | Yank word |
+| `p` | Paste after cursor |
+| `P` | Paste before cursor |
+| `ciw` | Change inner word (delete word + enter Insert) |
+| `ci"` | Change text inside quotes |
+| `ci(` | Change text inside parentheses |
+| `.` | Repeat last action |
+
+### Searching & Replacing
+
+| Key | Action |
+|-----|--------|
+| `/pattern` | Search forward for `pattern` |
+| `?pattern` | Search backward for `pattern` |
+| `n` / `N` | Next / previous search match |
+| `Esc` | Clear search highlighting |
+| `:%s/old/new/g` | Replace all occurrences in file |
+| `:s/old/new/g` | Replace in current selection |
+
+### Splits & Windows
+
+| Key | Action |
+|-----|--------|
+| `:sp` | Horizontal split |
+| `:vsp` | Vertical split |
+| `Ctrl-w h/j/k/l` | Move between splits |
+| `Ctrl-w =` | Equalize split sizes |
+| `Ctrl-w _` | Maximize height of current split |
+| `Ctrl-w \|` | Maximize width of current split |
+| `:q` | Close current split |
+
+### Buffers & Files
+
+| Key | Action |
+|-----|--------|
+| `:e filename` | Open a file |
+| `:bn` / `:bp` | Next / previous buffer |
+| `:bd` | Close (delete) buffer |
+| `Ctrl-^` | Toggle between last two buffers |
+
+### Useful Ex Commands
+
+| Command | Action |
+|---------|--------|
+| `:w` | Save |
+| `:q` | Quit |
+| `:wq` | Save and quit |
+| `:q!` | Quit without saving |
+| `:!command` | Run shell command |
+| `:help keyword` | Open help for `keyword` |
+| `:nohlsearch` | Clear search highlighting |
+| `:source %` | Re-source current file (useful after editing config) |
+| `:Lazy` | Open lazy.nvim plugin manager UI |
+| `:Mason` | Open Mason (LSP/tool installer) |
+| `:TSInstall lang` | Install treesitter parser for `lang` |
+
+---
+
+## Plugin Quick Reference
+
+### nvim-tree (File Tree)
+
+```
+<leader>e          Toggle tree
+<leader>E          Find current file in tree
+```
+
+Inside the tree:
+- `a` — create file/folder (end with `/` for folder)
+- `d` — delete
+- `r` — rename
+- `x` — cut
+- `p` — paste
+- `R` — refresh
+- `I` — toggle hidden files
+
+### Telescope (Fuzzy Finder)
+
+```
+<leader>ff         Find files
+<leader>fg         Grep text across project
+<leader>fb         List open buffers
+<leader>fs         Document symbols (LSP)
+```
+
+Inside Telescope:
+- Type to filter results
+- `Ctrl-j` / `Ctrl-k` — move up/down in results
+- `Enter` — open selected
+- `Ctrl-x` — open in horizontal split
+- `Ctrl-v` — open in vertical split
+- `Ctrl-t` — open in new tab
+- `Esc` — close
+
+### Treesitter (Syntax Highlighting)
+
+Parsers installed: C, C++, Rust, Markdown, CMake, Lua, Vim, Vimdoc.
+
+If syntax looks wrong, run `:TSRestart`. To install a new parser: `:TSInstall lang`.
+
+### LSP (Code Intelligence)
+
+Works automatically for Rust (rust-analyzer) and C/C++ (clangd). clangd reads `build/compile_commands.json` (generated by CMake), so run `./scripts/build-linux.sh` once before using it for accurate diagnostics.
+
+| Key | Action |
+|-----|--------|
+| `gd` | Go to definition |
+| `gr` | List references |
+| `K` | Hover documentation |
+| `<leader>rn` | Rename symbol |
+| `<leader>ca` | Code action |
+| `<leader>f` | Format file |
+| `[d` / `]d` | Navigate diagnostics |
+
+**Linting/diagnostics:** errors and warnings appear in the left gutter (sign column) and as underlines. `[d` / `]d` jump between them. `<leader>dl` sends all diagnostics to the location list (`:lopen` to view).
+
+### Tokyonight (Colorscheme)
+
+Change anytime with `:colorscheme <name>`:
+- `tokyonight-night` (current default)
+- `tokyonight-storm`
+- `tokyonight-day`
+- `tokyonight-moon`
+
+---
+
+## First-Time Setup
+
+**Prerequisite:** `tree-sitter` CLI must be installed for treesitter parsers to compile.
+
+```bash
+cargo install tree-sitter-cli
+```
+
+After that, open nvim and run:
+
+```
+:Lazy sync
+```
+
+This installs all plugins. Treesitter parsers install automatically on first open of a matching file type.
+
+C++ LSP (clangd) is already configured and installed. Run `./scripts/build-linux.sh` once so `build/compile_commands.json` exists — clangd uses it to understand your includes and flags.
+
+---
+
+## Tips for Beginners
+
+1. **Save early, save often.** `<leader>w` is your friend.
+2. **Use `u` liberally.** Undo works many levels deep.
+3. **`:q!`** exits without saving when things go wrong.
+4. **`Ctrl-c`** always returns to Normal mode if you're lost.
+5. **`i`** enters Insert mode; **`Esc`** gets you out.
+6. **`v` then move** selects text visually, then `d` to delete or `y` to copy.
+7. **`.` repeats** your last action — incredibly powerful once you build muscle memory.
+8. **`/word`** searches; `n` jumps to next match.
+9. **`:Lazy`** opens the plugin manager to update/check plugins.
+10. **Run `:help`** on anything — Neovim's built-in docs are excellent.

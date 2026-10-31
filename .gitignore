@@ -1,0 +1,7 @@
+/build*
+*.apk
+*.apk.idsig
+.opencode/node_modules/
+.opencode/package-lock.json
+assets/certs
+.env

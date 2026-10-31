@@ -1,0 +1,7 @@
+# Raylib Android Patch Placeholder
+#
+# Copy your raylib Android patches here (e.g. GetCharPressed, VSYNC, gamepad fixes).
+# The patch is applied automatically during CMake configuration when building for Android.
+# See TheWord's cmake/patches/raylib-5.0-android-char-input.patch for a reference.
+#
+# Example: when upgrading raylib, apply changes needed for Android text input.
