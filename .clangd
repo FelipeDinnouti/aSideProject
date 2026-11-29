@@ -1,0 +1,19 @@
+# clangd configuration for this project.
+# Docs: https://clangd.llvm.org/config
+#
+# Use the debug build's compile database: it carries the same flags you
+# actually compile with (-g, -Wall, -Wextra, sanitizers), so editor
+# diagnostics match `ninja -C build-debug`. If build-debug/ does not exist
+# yet, run: cmake --preset debug
+CompileFlags:
+  CompilationDatabase: build-debug
+
+# Report includes that nothing in the file uses.
+Diagnostics:
+  UnusedIncludes: Strict
+
+# Show parameter names and deduced types inline.
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes

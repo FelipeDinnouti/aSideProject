@@ -4,9 +4,10 @@
 
 class Player : public BaseObject {
     public:
-        Player(b2World& world);
+        explicit Player(b2World& world);
+        void Update() override;
         void Draw() override;
     
     private:
-        int health;
+        int m_health = 5;
 };

@@ -31,7 +31,9 @@ docs/
 │   ├── Roadmap.md                        # Release milestones and timeline
 │   └── Release Plan.md                   # Current release scope and backlog
 ├── 05-reference/                         # External context
-│   └── Raylib Notes.md                   # Raylib patterns and conventions
+│   ├── Raylib Notes.md                   # Raylib patterns and conventions
+│   ├── C++ Review Notes.md               # First build failure: bugs, design, CMake, feedback loop
+│   └── GDB Notes.md                      # Debugging: bt/up/list workflow, breakpoints, core dumps
 ├── 06-ops/                               # Operations
 │   ├── Build Guide.md                    # Build and run instructions
 │   └── Integration Testing.md            # xdotool-based GUI automation

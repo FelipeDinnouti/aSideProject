@@ -17,7 +17,7 @@ test_init
 
 if [ ! -f "$BUILD_DIR/game" ]; then
     echo "Building $BUILD_DIR ..."
-    cmake -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" 2>/dev/null
+    cmake -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release -G "Ninja" 2>/dev/null
     cmake --build "$BUILD_DIR" --parallel 2>/dev/null
 fi
 

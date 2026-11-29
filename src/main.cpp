@@ -1,13 +1,11 @@
-#include <iostream>
-
 #include "raylib.h"
 #include "core/Platform.h"
+
 #include "core/Config.h"
+#include "core/Physics.h" 
 #include <box2d/box2d.h>
 
 #include "player/Player.h"
-
-#define SCALE 50.0f
 
 int main(void)
 {
@@ -24,7 +22,7 @@ int main(void)
         // Physics
         player.Update();
 
-        float timeStep = 1.0f / 60.0f;
+        float timeStep = bootstrap::core::physics::TIME_STEP;
         int velocityIterations = 8;
         int positionIterations = 3;
         world.Step(timeStep, velocityIterations, positionIterations);

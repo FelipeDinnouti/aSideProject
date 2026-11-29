@@ -1,5 +1,4 @@
-#ifndef CONFIG_H
-#define CONFIG_H
+#pragma once
 
 namespace bootstrap::core::config {
     constexpr float SCALE = 50.0f;
@@ -9,4 +8,3 @@ namespace bootstrap::core::config {
     constexpr int TARGET_FPS = 60;
 }
 
-#endif

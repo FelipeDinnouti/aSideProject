@@ -2,30 +2,10 @@
 
 > Current version: v0.0.0
 
-## Workstream: Initial Bootstrap
+## Workstream: Learning CPP
 
-**Theme:** Project scaffolding, build system, documentation
+I'm studying how to actually correctly and effectively use the language and the tools around it. 
 
-### Implementation Order
+I'm following and reading through an analysis inside reference/C++ Review Notes.md and I have just finished reading **step 14**.
 
-| # | Feature | Status |
-|---|---------|--------|
-| 1 | CMake build system (multi-platform) | ✅ Complete |
-| 2 | Build scripts (Linux/Android/WASM/Windows) | ✅ Complete |
-| 3 | Android + WASM support files | ✅ Complete |
-| 4 | Testing infrastructure (doctest + integration) | ✅ Complete |
-| 5 | Platform abstraction (core/ scaffold) | ✅ Complete |
-| 6 | Agent/memory system (AGENTS.md, memory/) | ✅ Complete |
-| 7 | Documentation (docs/ restructured) | ✅ Complete |
-| 8 | opencode config | ✅ Complete |
-
-### Next Steps
-
-- Clone this bootstrap for a new project:
-  ```bash
-  cp -r ProjectBootstrap ../MyNewProject
-  cd ../MyNewProject
-  # Edit project() name in CMakeLists.txt
-  # Edit package name in AndroidManifest.xml
-  # Start coding in src/
-  ```
+Currently rewriting some code to better follow scope standards and conventions, spevially by using namespaces to define scopes. Also using constexpr instead of macros because that's also a better practice. As of now  most of the build issues are related in some way to scope resolution.  

@@ -6,8 +6,9 @@ endif()
 
 project(ProjectBootstrap VERSION 0.0.0 LANGUAGES C CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(THEWORD_VERSION_SUFFIX "")
 set(APP_VERSION_FULL "${PROJECT_VERSION}${THEWORD_VERSION_SUFFIX}")
@@ -19,6 +20,11 @@ configure_file(
 )
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_library(project_warnings INTERFACE)
+if(NOT MSVC)
+    target_compile_options(project_warnings INTERFACE -Wall -Wextra -Wpedantic -Wshadow)
+endif()
 
 include(FetchContent)
 
@@ -108,6 +114,8 @@ set(CORE_SOURCES
 set(GAME_SOURCES
     src/main.cpp
     src/player/Player.cpp
+    src/base_object/BaseObject.cpp
+    src/wall/Wall.cpp 
 )
 
 add_library(game_objects OBJECT
@@ -118,11 +126,9 @@ target_include_directories(game_objects PUBLIC src)
 target_include_directories(game_objects PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(game_objects PRIVATE raylib box2d)
 
-if(NOT MSVC)
-    target_compile_options(game_objects PRIVATE -Wall -Wextra -Wpedantic)
-    if(ANDROID OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-        target_compile_options(game_objects PRIVATE -Wno-implicit-const-int-float-conversion)
-    endif()
+target_link_libraries(game_objects PRIVATE project_warnings)
+if(NOT MSVC AND (ANDROID OR CMAKE_CXX_COMPILER_ID MATCHES "Clang"))
+    target_compile_options(game_objects PRIVATE -Wno-implicit-const-int-float-conversion)
 endif()
 
 if(ANDROID)
@@ -132,13 +138,14 @@ else()
 endif()
 
 target_include_directories(game PRIVATE src)
-target_link_libraries(game PRIVATE box2d)
+target_link_libraries(game PRIVATE box2d project_warnings)
 target_compile_definitions(game PRIVATE APP_VERSION="0.0.0")
 
 if(NOT EMSCRIPTEN AND NOT ANDROID AND NOT WIN32)
     add_executable(game_test tests/test_main.cpp $<TARGET_OBJECTS:game_objects>)
     target_include_directories(game_test PRIVATE src ${doctest_SOURCE_DIR})
     target_include_directories(game_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+    target_link_libraries(game_test PRIVATE project_warnings)
 endif()
 
 add_custom_command(TARGET game POST_BUILD
@@ -212,4 +219,24 @@ else()
         Xrandr
         Xi
     )
+endif()
+
+# --- Sanitizers (Debug builds only) -----------------------------------------
+# AddressSanitizer  : null derefs, use-after-free, out-of-bounds, leaks
+# UndefinedBehavior : signed overflow, bad casts, null 'this' in a member call
+# -fno-sanitize-recover=all : abort on the first finding instead of limping on
+# -fno-omit-frame-pointer   : keeps backtraces readable
+if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND NOT EMSCRIPTEN AND NOT ANDROID)
+    set(_SAN_FLAGS
+        -fsanitize=address,undefined
+        -fno-omit-frame-pointer
+        -fno-sanitize-recover=all
+    )
+    target_compile_options(game_objects PRIVATE ${_SAN_FLAGS})
+    target_compile_options(game PRIVATE ${_SAN_FLAGS})
+    target_link_options(game PRIVATE ${_SAN_FLAGS})
+    if(TARGET game_test)
+        target_compile_options(game_test PRIVATE ${_SAN_FLAGS})
+        target_link_options(game_test PRIVATE ${_SAN_FLAGS})
+    endif()
 endif()

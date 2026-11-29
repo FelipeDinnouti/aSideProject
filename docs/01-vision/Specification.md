@@ -14,9 +14,9 @@ Procedurally generated platforms that go up to a certain height and infinite hor
 
 ## Overview
 
-**ProjectBootstrap** is a starter template for Raylib + C++17 projects with cross-platform build targets (Linux desktop, Android, WebAssembly, Windows).
+**ProjectBootstrap** is a starter template for Raylib + C++20 projects with cross-platform build targets (Linux desktop, Android, WebAssembly, Windows).
 
-**Tech Stack:** C++17, Raylib 5.0, CMake, doctest
+**Tech Stack:** C++20, Raylib 5.0, CMake, doctest
 
 ## Design Goals
 

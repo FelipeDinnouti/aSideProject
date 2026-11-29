@@ -89,7 +89,7 @@
             "name": "windows-mingw",
             "displayName": "Windows (MinGW cross-compile)",
             "description": "Windows cross-compile from Linux host via MinGW toolchain",
-            "generator": "Unix Makefiles",
+            "generator": "Ninja",
             "binaryDir": "${sourceDir}/build-windows",
             "cacheVariables": {
                 "CMAKE_TOOLCHAIN_FILE": {
