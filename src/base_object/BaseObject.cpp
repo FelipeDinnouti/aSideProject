@@ -5,6 +5,8 @@
 
 #include "core/Config.h"
 
+// This is the top reference class. This class should strictly follow all conventions and is the most perfect example of how to structure class definition.
+
 // Common base class to be inherited by both player and wall
 BaseObject::BaseObject(b2World& world, const Desc& desc) {
 
@@ -33,6 +35,10 @@ BaseObject::BaseObject(b2World& world, const Desc& desc) {
     std::cout << "Generic Object Instantiated" << std::endl;
 }
 
+BaseObject::~BaseObject() {
+    m_body->GetWorld()->DestroyBody(m_body);
+}
+
 // Definition is required, even if It's empty.
 void BaseObject::Update() {
 
@@ -43,4 +49,9 @@ void BaseObject::Draw() {
         
         DrawRectangle((m_body->GetPosition().x-halfSize.x)*SCALE, WINDOW_HEIGHT-(m_body->GetPosition().y-halfSize.y/2)*SCALE, 2*halfSize.x*SCALE, 2*halfSize.y*SCALE, RED);
 }
+
+;
+
+// Object manipulation functions
+
 

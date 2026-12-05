@@ -1,38 +1,42 @@
+#include <memory>
+
 #include "raylib.h"
 #include "core/Platform.h"
 
-#include "core/Config.h"
-#include "core/Physics.h" 
 #include <box2d/box2d.h>
 
+
 #include "player/Player.h"
+#include "wall/Wall.h"
+#include "scene/Scene.h"
 
 int main(void)
 {
     if (!bootstrap::core::InitPlatform())
         return 1;
    
-    b2Vec2 gravity(0.0f, -9.8f);
-    b2World world(gravity);
 
-    Player player(world);
+
+    // Scene initialization (should be removed out of the main loop later)
+    Scene scene;
+
+    scene.Add(std::make_unique<Player>(scene.GetWorld()));
+    scene.Add(std::make_unique<Wall>(scene.GetWorld(), b2Vec2{10.0f, 1.0f}, b2Vec2{4.0f, 2.0f}));
+
+    int frame_counter = 0;
 
     while (!WindowShouldClose())
     {
-        // Physics
-        player.Update();
-
-        float timeStep = bootstrap::core::physics::TIME_STEP;
-        int velocityIterations = 8;
-        int positionIterations = 3;
-        world.Step(timeStep, velocityIterations, positionIterations);
+        
+        scene.Update();
 
         BeginDrawing();
         ClearBackground(BLACK);
-        DrawText("Bye, Raylib!", 10, 10, 20, WHITE); 
+        DrawText(std::to_string(frame_counter).c_str(), 10, 10, 20, WHITE); 
 
-        player.Draw();
-
+        scene.Draw();
+       
+        ++frame_counter;
         EndDrawing();
     }
 

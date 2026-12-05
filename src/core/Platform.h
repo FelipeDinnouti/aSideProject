@@ -1,5 +1,4 @@
-#ifndef PLATFORM_H
-#define PLATFORM_H
+#pragma once
 
 namespace bootstrap::core {
 
@@ -8,4 +7,3 @@ void ClosePlatform();
 
 }
 
-#endif

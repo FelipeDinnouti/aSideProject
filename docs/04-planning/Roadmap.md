@@ -13,7 +13,7 @@
 
 - [ ] Learn and study the basics of cpp and nvim
 - [ ] Efficiently use the build system
-- [ ] Write a development plan
+- [x] Write a development plan
 
 ## v0.0.1 - Player
 

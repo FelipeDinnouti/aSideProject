@@ -2,10 +2,12 @@
 
 > Current version: v0.0.0
 
-## Workstream: Learning CPP
+## Workstream: Designing the data structures
 
-I'm studying how to actually correctly and effectively use the language and the tools around it. 
+Build and basic C++ knowledge has been built. The current goal now is defining Scenes and managing multiple objects. As soon as we have that, we manage basic collision and movement. There's a decision ladder in my opencode chat, and I'll go from there to understasnd how C++ data structures work and how to use them in practice here.
 
-I'm following and reading through an analysis inside reference/C++ Review Notes.md and I have just finished reading **step 14**.
-
-Currently rewriting some code to better follow scope standards and conventions, spevially by using namespaces to define scopes. Also using constexpr instead of macros because that's also a better practice. As of now  most of the build issues are related in some way to scope resolution.  
+- [x] Write Scene.h/cpp
+- [x] Define destruction of b2World object when my own object is destroyed
+finish reading that
+- Implementing the Scene in the main loop
+- Create a test for Scenes making sure a player falls. Just to learn how tests work.

@@ -115,7 +115,8 @@ set(GAME_SOURCES
     src/main.cpp
     src/player/Player.cpp
     src/base_object/BaseObject.cpp
-    src/wall/Wall.cpp 
+    src/wall/Wall.cpp
+    src/scene/Scene.cpp
 )
 
 add_library(game_objects OBJECT
