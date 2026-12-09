@@ -5,7 +5,7 @@
 
 class Player : public BaseObject {
     public:
-        explicit Player(b2World& world);
+        explicit Player(Scene& scene);
         void Update(float delta) override;
         void Draw() override;
    

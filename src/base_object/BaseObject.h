@@ -1,8 +1,11 @@
 #pragma once
+
 #include <box2d/box2d.h>
 
 // Static objects regenerate jump when stepped on. 
 enum class ObjectType { Player, Wall, BaseObject};
+
+class Scene; // Forward declaration
 
 class BaseObject {
 public:
@@ -35,10 +38,11 @@ public:
 
     BaseObject(const BaseObject&) = delete;
     BaseObject& operator=(const BaseObject&) = delete;
-    BaseObject(b2World& world, const Desc& desc);
+    BaseObject(Scene& scene, const Desc& desc);
     virtual ~BaseObject(); // Mandatory to have, or else deleting derived object give undefined behavior.  
     
 protected:
     b2Body* m_body = nullptr;
+    Scene* m_scene = nullptr;
     ObjectType m_object_type = ObjectType::BaseObject; 
 };

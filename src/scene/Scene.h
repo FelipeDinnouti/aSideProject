@@ -4,6 +4,8 @@
 #include <memory>
 
 #include <box2d/box2d.h>
+#include "raylib.h"
+
 #include "base_object/BaseObject.h"
 #include "SceneContactListener.h" 
 
@@ -21,8 +23,10 @@ class Scene {
         void HandleContact(b2Contact* contact);
 
         b2World& GetWorld();
+        Camera2D& GetCamera();
     
     private:
+        Camera2D m_camera; 
         b2World m_world;
         SceneContactListener m_contact_listener;
         float m_accumulator = 0.0f;

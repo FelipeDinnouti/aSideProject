@@ -4,8 +4,9 @@
 
 #include "raylib.h"
 #include <box2d/box2d.h>
-#include "core/Physics.h"
 
+#include "core/Physics.h"
+#include "core/Config.h"
 #include "scene/Scene.h"
 
 Scene::Scene() :
@@ -13,6 +14,12 @@ Scene::Scene() :
     m_contact_listener(this) 
 {
     m_world.SetContactListener(&m_contact_listener);
+    
+    using namespace bootstrap::core::config;
+
+    m_camera = Camera2D{};
+    m_camera.offset = (Vector2){ WINDOW_WIDTH/2.0f, -WINDOW_HEIGHT/2.0f };
+    m_camera.zoom = 1.0f;
 }
 
 void Scene::Update() {
@@ -25,6 +32,8 @@ void Scene::Update() {
 
     // Update the physics world the ammount of times it should given the frame delta time
     m_accumulator += delta; 
+
+    return;
 
     // Run physics steps!
     while (m_accumulator > physics::TIME_STEP) {
@@ -47,6 +56,10 @@ void Scene::Draw() {
 
 b2World& Scene::GetWorld() {
     return m_world;
+}
+
+Camera2D& Scene::GetCamera() {
+    return m_camera;
 }
 
 void Scene::Add(std::unique_ptr<BaseObject> obj) {

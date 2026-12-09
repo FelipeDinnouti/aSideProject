@@ -4,11 +4,16 @@
 #include <iostream>
 
 #include "core/Config.h"
+#include "scene/Scene.h"
 
 // This is the top reference class. This class should strictly follow all conventions and is the most perfect example of how to structure class definition.
 
 // Common base class to be inherited by both player and wall
-BaseObject::BaseObject(b2World& world, const Desc& desc) {
+BaseObject::BaseObject(Scene& scene, const Desc& desc) {
+    
+    // This keeps a reference to the object in-scope in main.cpp, so this reference is safe.
+    m_scene = &scene;
+    b2World& world = scene.GetWorld();
 
     halfSize = b2Vec2(desc.halfSize.x, desc.halfSize.y);
     position = b2Vec2(desc.position.x, desc.position.y);

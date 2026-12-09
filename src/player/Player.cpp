@@ -6,10 +6,11 @@
 #include "core/Physics.h"
 #include "core/Config.h"
 #include "base_object/BaseObject.h"
+#include "scene/Scene.h"
 
 #include "raylib.h"
 
-Player::Player(b2World &world) : BaseObject(world, Desc{
+Player::Player(Scene& scene) : BaseObject(scene, Desc{
             .position{b2Vec2{4.0f, 4.0f}},
             .halfSize{b2Vec2{0.3f, 0.3f}},
             .type = b2_dynamicBody,
@@ -88,6 +89,16 @@ void Player::Update(float delta) {
         m_current_dash_cooldown = 0;
    }
 
+   // Updating camera positon
+   using bootstrap::core::config::SCALE;
+
+   Camera2D& camera = m_scene->GetCamera();
+   camera.target = Vector2{ 
+       std::lerp(camera.target.x, m_body->GetPosition().x*SCALE, 0.2f), 
+       std::lerp(camera.target.y, m_body->GetPosition().y*-SCALE, 0.2f) 
+   };
+
+
 }
 
 void Player::SetGrounded(bool value) {
@@ -110,8 +121,9 @@ void Player::Collided(BaseObject* other) {
 void Player::Draw()
 {
     using namespace bootstrap::core::config;
+    
 
-
+    // Draw itself
     Color color = RED;
     if (m_current_dash_cooldown > m_dash_cooldown-0.2f) {
         color = BLUE;

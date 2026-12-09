@@ -19,7 +19,7 @@
 
 - [x] Instantiation of physics objects
 - [x] Movement with keyboard
-- [ ] Dash, 8-way movement
+- [x] Dash, 8-way movement
 
 ## v0.0.2 - Platforms
 
