@@ -20,18 +20,20 @@ void Scene::Update() {
  
     float delta = GetFrameTime();
 
-    // Update each object once
-    for (auto& obj : m_objects) {
-        obj->Update(delta);
-    }
-
     // Death-spiral guard.
     if (m_accumulator > 0.25f) m_accumulator = 0.25f;
 
     // Update the physics world the ammount of times it should given the frame delta time
     m_accumulator += delta; 
 
+    // Run physics steps!
     while (m_accumulator > physics::TIME_STEP) {
+        
+        // Update each object once
+        for (auto& obj : m_objects) {
+            obj->Update(delta);
+        }
+
         m_world.Step(physics::TIME_STEP, physics::VELOCITY_ITERATIONS, physics::POSITION_ITERATIONS);
         m_accumulator -= physics::TIME_STEP;
     }

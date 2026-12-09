@@ -29,10 +29,6 @@ int main(void)
 
     int frame_counter = 0;
 
-    for (auto& obj : scene.GetObjects()) {
-        std::cout << "obj is wall: " << obj << std::endl;
-    }
-
     while (!WindowShouldClose())
     {
         

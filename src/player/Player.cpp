@@ -28,7 +28,6 @@ void Player::Update(float delta) {
     // Speed clamp
     b2Vec2 body_velocity = m_body->GetLinearVelocity();
     float speed = body_velocity.Length();
-    std::cout << speed << std::endl;
 
     // Applying drag
     if (std::abs(body_velocity.x) > speed_clamp) {
@@ -112,7 +111,6 @@ void Player::Draw()
 {
     using namespace bootstrap::core::config;
 
-    std::cout << "grounded: " << GetGrounded() << std::endl;
 
     Color color = RED;
     if (m_current_dash_cooldown > m_dash_cooldown-0.2f) {
