@@ -1,4 +1,3 @@
-#include "Scene.h"
 
 #include <utility>
 #include <memory>
@@ -7,25 +6,30 @@
 #include <box2d/box2d.h>
 #include "core/Physics.h"
 
-Scene::Scene() :
-    m_world(bootstrap::core::physics::GRAVITY)
-{
+#include "scene/Scene.h"
 
+Scene::Scene() :
+    m_world(bootstrap::core::physics::GRAVITY),
+    m_contact_listener(this) 
+{
+    m_world.SetContactListener(&m_contact_listener);
 }
 
 void Scene::Update() {
     namespace physics = bootstrap::core::physics;
  
+    float delta = GetFrameTime();
+
     // Update each object once
     for (auto& obj : m_objects) {
-        obj->Update();
+        obj->Update(delta);
     }
 
     // Death-spiral guard.
     if (m_accumulator > 0.25f) m_accumulator = 0.25f;
 
     // Update the physics world the ammount of times it should given the frame delta time
-    m_accumulator += GetFrameTime();
+    m_accumulator += delta; 
 
     while (m_accumulator > physics::TIME_STEP) {
         m_world.Step(physics::TIME_STEP, physics::VELOCITY_ITERATIONS, physics::POSITION_ITERATIONS);
@@ -44,5 +48,13 @@ b2World& Scene::GetWorld() {
 }
 
 void Scene::Add(std::unique_ptr<BaseObject> obj) {
-   m_objects.push_back(std::move(obj)); 
+    m_objects.push_back(std::move(obj)); 
+}
+
+BaseObject* Scene::GetObjectFromFixture(b2Fixture* fixture) {
+    return reinterpret_cast<BaseObject*>(fixture->GetBody()->GetUserData().pointer);    
+}
+
+std::vector<std::unique_ptr<BaseObject>>& Scene::GetObjects() {
+    return m_objects;
 }

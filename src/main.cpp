@@ -1,14 +1,16 @@
 #include <memory>
+#include <iostream>
 
 #include "raylib.h"
 #include "core/Platform.h"
 
 #include <box2d/box2d.h>
 
-
 #include "player/Player.h"
 #include "wall/Wall.h"
 #include "scene/Scene.h"
+
+
 
 int main(void)
 {
@@ -21,9 +23,15 @@ int main(void)
     Scene scene;
 
     scene.Add(std::make_unique<Player>(scene.GetWorld()));
-    scene.Add(std::make_unique<Wall>(scene.GetWorld(), b2Vec2{10.0f, 1.0f}, b2Vec2{4.0f, 2.0f}));
+    scene.Add(std::make_unique<Wall>(scene.GetWorld(), b2Vec2{1000.0f, 1.0f}, b2Vec2{4.0f, 2.0f}));
+    scene.Add(std::make_unique<Wall>(scene.GetWorld(), b2Vec2{0.2f, 6.0f}, b2Vec2{2.0f, 8.0f}));
+    scene.Add(std::make_unique<Wall>(scene.GetWorld(), b2Vec2{4.0f, 0.2f}, b2Vec2{8.0f, 6.0f}));
 
     int frame_counter = 0;
+
+    for (auto& obj : scene.GetObjects()) {
+        std::cout << "obj is wall: " << obj << std::endl;
+    }
 
     while (!WindowShouldClose())
     {

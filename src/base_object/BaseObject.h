@@ -1,9 +1,12 @@
 #pragma once
 #include <box2d/box2d.h>
 
+// Static objects regenerate jump when stepped on. 
+enum class ObjectType { Player, Wall, BaseObject};
+
 class BaseObject {
 public:
-    virtual void Update();
+    virtual void Update(float delta);
     virtual void Draw();
 
     struct Desc {
@@ -19,8 +22,16 @@ public:
 
     // Interface Box2D
     void SetPosition();
+    b2Vec2 GetPosition();
+
     void SetRotation();
+    float GetRotation(); // In rads?
+
     void SetScale();
+    b2Vec2 GetScale();
+
+    // Custom Object Type
+    ObjectType GetType();
 
     BaseObject(const BaseObject&) = delete;
     BaseObject& operator=(const BaseObject&) = delete;
@@ -29,4 +40,5 @@ public:
     
 protected:
     b2Body* m_body = nullptr;
+    ObjectType m_object_type = ObjectType::BaseObject; 
 };

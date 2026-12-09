@@ -11,20 +11,20 @@
 
 ## v0.0.0 - Learning
 
-- [ ] Learn and study the basics of cpp and nvim
-- [ ] Efficiently use the build system
+- [x] Learn and study the basics of cpp and nvim
+- [x] Efficiently use the build system
 - [x] Write a development plan
 
 ## v0.0.1 - Player
 
-- [ ] Instantiation of physics objects
-- [ ] Movement with keyboard
+- [x] Instantiation of physics objects
+- [x] Movement with keyboard
 - [ ] Dash, 8-way movement
 
 ## v0.0.2 - Platforms
 
-- [ ] Good general class implementation 
-- [ ] Collision with player
+- [x] Good general class implementation 
+- [x] Collision with player
 - [ ] Procedural generation with random height and offset
 - [ ] Player lerped camera that follows
 
@@ -39,6 +39,13 @@
 - [ ] Hitbox and hurtboxes
 - [ ] Knockback (force-impulse system)
 - [ ] Hurt effect
+
+## v0.0.5 - Movement
+
+- [ ] Confirm inertial movement and implement inertia based attacks
+- [ ] Grappling hook etc.
+
+## v0.0.6 - More enemis & one boss-fight
 
 ## Future
 

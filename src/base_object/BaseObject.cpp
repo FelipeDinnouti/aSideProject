@@ -17,6 +17,7 @@ BaseObject::BaseObject(b2World& world, const Desc& desc) {
 
     bodyDef.type = desc.type;
     bodyDef.position.Set(position.x, position.y);
+    bodyDef.userData.pointer = reinterpret_cast<uintptr_t>(this);
 
     m_body = world.CreateBody(&bodyDef);
 
@@ -32,7 +33,7 @@ BaseObject::BaseObject(b2World& world, const Desc& desc) {
 
     m_body->CreateFixture(&fixtureDef);
 
-    std::cout << "Generic Object Instantiated" << std::endl;
+    std::cout << "Generic object instantiated with fixture pointer: " << &m_body->GetFixtureList()[0] << std::endl;
 }
 
 BaseObject::~BaseObject() {
@@ -40,17 +41,27 @@ BaseObject::~BaseObject() {
 }
 
 // Definition is required, even if It's empty.
-void BaseObject::Update() {
+void BaseObject::Update(float _delta) {
 
 }
+
+b2Vec2 BaseObject::GetPosition() {
+    return m_body->GetPosition();
+}
+
 
 void BaseObject::Draw() {
         using namespace bootstrap::core::config;
         
-        DrawRectangle((m_body->GetPosition().x-halfSize.x)*SCALE, WINDOW_HEIGHT-(m_body->GetPosition().y-halfSize.y/2)*SCALE, 2*halfSize.x*SCALE, 2*halfSize.y*SCALE, RED);
+        DrawRectangle((m_body->GetPosition().x-halfSize.x)*SCALE, WINDOW_HEIGHT-(m_body->GetPosition().y+halfSize.y)*SCALE, 2*halfSize.x*SCALE, 2*halfSize.y*SCALE, RED);
 }
 
-;
+ObjectType BaseObject::GetType() {
+    return m_object_type;
+}
+
+
+
 
 // Object manipulation functions
 

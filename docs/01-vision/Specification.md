@@ -10,6 +10,10 @@ To attack enemies, one button, one attack that can be directed 8 way.
 One dash as a double jump
 Procedurally generated platforms that go up to a certain height and infinite horizontal world.
 
+I will pivot a little more towards the titanfall/intertia shooter where movement and physics actually plays a big role. It would be at least nice to have a destructable environment or interactible stuff since we have Box2D, but the general idea is to have good feeling movement and feedback. If I can make something very simple fun, thats good game design
+
+For example, using inertia as a weapon, having some melee attack that scales with speed. That's interesting. A powerup/mechanic that makes you heavier, but since you're haevier you have more inertia, it just takes more time to build it up. These are just interesting ideas.
+;
 
 
 ## Overview

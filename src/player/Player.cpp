@@ -1,8 +1,11 @@
 #include "player/Player.h"
-#include <iostream>
 
-#include "core/Config.h"
+#include <iostream>
+#include <cmath>
+
 #include "core/Physics.h"
+#include "core/Config.h"
+#include "base_object/BaseObject.h"
 
 #include "raylib.h"
 
@@ -12,29 +15,115 @@ Player::Player(b2World &world) : BaseObject(world, Desc{
             .type = b2_dynamicBody,
         }) 
 {
+    m_object_type = ObjectType::Player;
     std::cout << "Player Instantiated" << std::endl;
 }
 
-void Player::Draw() {
-    BaseObject::Draw();
+void Player::Update(float delta) {
+    using namespace bootstrap::core::physics;  
+ 
+    float speed_clamp = BASE_MOVE_SPEED_CLAMP;
+    float lateral_speed_clamp = 0.0f; // 0.0f no clamp, -1.0f left clamp 1.0f right clamp
+
+    // Speed clamp
+    b2Vec2 body_velocity = m_body->GetLinearVelocity();
+    float speed = body_velocity.Length();
+    std::cout << speed << std::endl;
+
+    // Applying drag
+    if (std::abs(body_velocity.x) > speed_clamp) {
+        float velocity_excess = speed_clamp-speed;
+        float drag_scalar = DRAG_CONSTANT*velocity_excess*velocity_excess; // velocity_excess squared
+        
+        b2Vec2 velocity_normalized = body_velocity;
+        velocity_normalized.Normalize();
+
+        m_body->ApplyForceToCenter(drag_scalar*-velocity_normalized, true);
+        lateral_speed_clamp = body_velocity.x/std::abs(body_velocity.x); 
+    }
+
+    // ### Input Handling
+
+    // Lateral Movement - Future controller support and generally cleaner, movement is -1.0f ... 1.0f
+    float lateral_movement = 0.0f;
+    if (IsKeyDown(KEY_A)) {
+        lateral_movement = -1.0f;
+    } else if (IsKeyDown(KEY_D)) {
+        lateral_movement = 1.0f;
+    }
+
+    float vertical_movement = 0.0f;
+    if (IsKeyDown(KEY_S)) {
+        vertical_movement = -1.0f;
+    } else if (IsKeyDown(KEY_W)) {
+        vertical_movement = 1.0f;
+    }
+    
+    
+    // FIXME: Cannot change directions when going over the speed limit- that should be allowed. Fix this
+    if (lateral_speed_clamp!=lateral_movement) {
+        this->m_body->ApplyForceToCenter(b2Vec2{BASE_MOVE_FORCE*lateral_movement, 0.0f}, true);
+    }
+
+    if (lateral_movement == 0.0f) { // Decelleration
+        m_body->ApplyForceToCenter(m_body->GetMass()*(-m_body->GetLinearVelocity()), true);
+    }
+
+    // Jumping
+    if (IsKeyPressed(KEY_SPACE) && (GetGrounded() == true)) {
+        this->m_body->ApplyLinearImpulseToCenter(b2Vec2{0.0f, JUMP_FORCE}, true);
+        SetGrounded(false);
+    }
+
+    // Dash
+    if (IsKeyPressed(KEY_LEFT_SHIFT) && (lateral_movement != 0.0f)) {
+        this->m_body->ApplyLinearImpulseToCenter(b2Vec2{DASH_FORCE*lateral_movement, DASH_FORCE*vertical_movement}, true);
+        m_current_dash_cooldown = m_dash_cooldown;
+
+    }
+
+    // Updating cooldowns
+   if (m_current_dash_cooldown > 0) {
+        m_current_dash_cooldown -= delta;
+   } else if (m_current_dash_cooldown < 0) {
+        m_current_dash_cooldown = 0;
+   }
+
 }
 
-void Player::Update() {
-    using bootstrap::core::physics::BASE_MOVE_SPEED;
-    using bootstrap::core::physics::JUMP_FORCE; 
-    
-    const b2Vec2& current_velocity = m_body->GetLinearVelocity();
+void Player::SetGrounded(bool value) {
+    m_grounded = value;
+}
 
-    // Input Handling: 
-    if (IsKeyDown(KEY_A)) {
-        this->m_body->SetLinearVelocity(b2Vec2{-BASE_MOVE_SPEED, current_velocity.y});
+bool Player::GetGrounded() {
+    return m_grounded;
+}
+
+void Player::Collided(BaseObject* other) {
+
+    // Calculate type of collision offset
+    b2Vec2 offset = other->GetPosition()-GetPosition();
+
+    if ((other->GetType() == ObjectType::Wall) && (offset.y<0.0f) ) {
+        Player::SetGrounded(true);
     }
-    else if (IsKeyDown(KEY_D)) {      
-        this->m_body->SetLinearVelocity(b2Vec2{BASE_MOVE_SPEED, current_velocity.y});
-    } else {
-        m_body->SetLinearVelocity(b2Vec2{0, current_velocity.y});
+}
+void Player::Draw()
+{
+    using namespace bootstrap::core::config;
+
+    std::cout << "grounded: " << GetGrounded() << std::endl;
+
+    Color color = RED;
+    if (m_current_dash_cooldown > m_dash_cooldown-0.2f) {
+        color = BLUE;
     }
-    if (IsKeyPressed(KEY_SPACE)) {
-        this->m_body->ApplyLinearImpulseToCenter(b2Vec2(0, JUMP_FORCE), true);
-    }
+
+    DrawRectangle((
+            m_body->GetPosition().x-halfSize.x)*SCALE, 
+            WINDOW_HEIGHT-(m_body->GetPosition().y+halfSize.y)*SCALE, 
+            2*halfSize.x*SCALE, 
+            2*halfSize.y*SCALE, 
+            color
+            );
 }

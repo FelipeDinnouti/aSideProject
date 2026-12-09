@@ -1,4 +1,7 @@
-#include "Wall.h"
+#include <iostream>
+
+#include "wall/Wall.h"
+#include "base_object/BaseObject.h"  
 
 Wall::Wall(b2World& t_world, b2Vec2 t_halfSize, b2Vec2 t_position) : BaseObject(t_world, Desc{
             .position{t_position},
@@ -6,7 +9,8 @@ Wall::Wall(b2World& t_world, b2Vec2 t_halfSize, b2Vec2 t_position) : BaseObject(
             .type = b2_staticBody
         })
 {
-
+    m_object_type = ObjectType::Wall; 
+    std::cout << "Wall Instantiated" << std::endl;  
 }
 
 void Wall::Draw() {

@@ -117,6 +117,7 @@ set(GAME_SOURCES
     src/base_object/BaseObject.cpp
     src/wall/Wall.cpp
     src/scene/Scene.cpp
+    src/scene/SceneContactListener.cpp
 )
 
 add_library(game_objects OBJECT
