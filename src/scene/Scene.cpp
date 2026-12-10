@@ -33,8 +33,6 @@ void Scene::Update() {
     // Update the physics world the ammount of times it should given the frame delta time
     m_accumulator += delta; 
 
-    return;
-
     // Run physics steps!
     while (m_accumulator > physics::TIME_STEP) {
         

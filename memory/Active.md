@@ -4,8 +4,9 @@
 
 ## Workstream: Designing the data structures
 
-Build and basic C++ knowledge has been built. The current goal now is defining Scenes and managing multiple objects. As soon as we have that, we manage basic collision and movement. There's a decision ladder in my opencode chat, and I'll go from there to understasnd how C++ data structures work and how to use them in practice here.
+I have already implemented a good scene object and the BaseObject classes is slowly but surely taking good shape.
+The next thing now is making it feel more like a game with procedural platforms and a lerping camera.
 
-- Create a test for Scenes making sure a player falls. Just to learn how tests work.
-- Researching contact listeners and figuring out of the player is grounded so it can only jump when grounded
-- Implementing dash and 8-way dash.
+Camera has been implemented. Next thing are the procedural platforms.
+
+After that we already have combat!
