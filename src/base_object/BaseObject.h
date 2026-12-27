@@ -17,7 +17,7 @@ public:
         b2Vec2 halfSize;
         b2BodyType type = b2_dynamicBody;
         float density = 1.0f;
-        float restitution = 0.2f;
+        float restitution = 0.0f;
     };
        
     b2Vec2 position;

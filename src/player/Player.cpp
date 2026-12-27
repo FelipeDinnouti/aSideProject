@@ -14,6 +14,7 @@ Player::Player(Scene& scene) : BaseObject(scene, Desc{
             .position{b2Vec2{4.0f, 4.0f}},
             .halfSize{b2Vec2{0.3f, 0.3f}},
             .type = b2_dynamicBody,
+            .density = 5.0f
         }) 
 {
     m_object_type = ObjectType::Player;
@@ -22,24 +23,20 @@ Player::Player(Scene& scene) : BaseObject(scene, Desc{
 
 void Player::Update(float delta) {
     using namespace bootstrap::core::physics;  
- 
+
     float speed_clamp = BASE_MOVE_SPEED_CLAMP;
-    float lateral_speed_clamp = 0.0f; // 0.0f no clamp, -1.0f left clamp 1.0f right clamp
 
     // Speed clamp
     b2Vec2 body_velocity = m_body->GetLinearVelocity();
-    float speed = body_velocity.Length();
 
     // Applying drag
     if (std::abs(body_velocity.x) > speed_clamp) {
-        float velocity_excess = speed_clamp-speed;
+        float velocity_excess =  std::abs(body_velocity.x)-speed_clamp;
         float drag_scalar = DRAG_CONSTANT*velocity_excess*velocity_excess; // velocity_excess squared
         
-        b2Vec2 velocity_normalized = body_velocity;
-        velocity_normalized.Normalize();
+        float drag_direction = (body_velocity.x > 0.0f) ? -1.0f : 1.0f;
 
-        m_body->ApplyForceToCenter(drag_scalar*-velocity_normalized, true);
-        lateral_speed_clamp = body_velocity.x/std::abs(body_velocity.x); 
+        m_body->ApplyForceToCenter(b2Vec2{drag_scalar*drag_direction, 0.0f}, true);
     }
 
     // ### Input Handling
@@ -61,7 +58,7 @@ void Player::Update(float delta) {
     
     
     // FIXME: Cannot change directions when going over the speed limit- that should be allowed. Fix this
-    if (lateral_speed_clamp!=lateral_movement) {
+    if (lateral_movement!=0.0f) {
         this->m_body->ApplyForceToCenter(b2Vec2{BASE_MOVE_FORCE*lateral_movement, 0.0f}, true);
     }
 
@@ -93,12 +90,18 @@ void Player::Update(float delta) {
    using bootstrap::core::config::SCALE;
 
    Camera2D& camera = m_scene->GetCamera();
-   camera.target = Vector2{ 
-       std::lerp(camera.target.x, m_body->GetPosition().x*SCALE, 0.2f), 
-       std::lerp(camera.target.y, m_body->GetPosition().y*-SCALE, 0.2f) 
+
+   trailing_target = b2Vec2{ 
+       std::lerp(trailing_target.x, m_body->GetPosition().x*SCALE, 10.0f*delta), 
+       std::lerp(trailing_target.y, m_body->GetPosition().y*SCALE, 8.0f*delta) 
    };
 
+    b2Vec2 lead = SCALE*m_body->GetPosition() - trailing_target;
+    b2Vec2 target = SCALE*m_body->GetPosition()+lead;
 
+    std::cout << lead.y << std::endl;
+
+    camera.target = Vector2{trailing_target.x+(2*lead.x), -(trailing_target.y+(2*lead.y))};
 }
 
 void Player::SetGrounded(bool value) {

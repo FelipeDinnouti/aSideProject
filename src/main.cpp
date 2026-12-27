@@ -24,8 +24,7 @@ int main(void)
 
     scene.Add(std::make_unique<Player>(scene));
     scene.Add(std::make_unique<Wall>(scene, b2Vec2{1000.0f, 1.0f}, b2Vec2{4.0f, 2.0f}));
-    scene.Add(std::make_unique<Wall>(scene, b2Vec2{0.2f, 6.0f}, b2Vec2{2.0f, 8.0f}));
-    scene.Add(std::make_unique<Wall>(scene, b2Vec2{4.0f, 0.2f}, b2Vec2{8.0f, 6.0f}));
+    scene.Add(std::make_unique<Wall>(scene, b2Vec2{0.2f, 6.0f}, b2Vec2{0.0f, 4.0f}));
 
     int frame_counter = 0;
 
@@ -40,10 +39,12 @@ int main(void)
 
         BeginMode2D(scene.GetCamera());
         scene.Draw();
+
         EndMode2D();
-       
+    
         ++frame_counter;
         EndDrawing();
+
     }
 
     bootstrap::core::ClosePlatform();

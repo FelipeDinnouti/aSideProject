@@ -8,6 +8,7 @@
 
 #include "base_object/BaseObject.h"
 #include "SceneContactListener.h" 
+#include "ScenePlatformSpawner.h"
 
 class Scene {
     public:
@@ -24,11 +25,17 @@ class Scene {
 
         b2World& GetWorld();
         Camera2D& GetCamera();
-    
+        const ScenePlatformSpawner&  GetPlatformSpawner();
+
     private:
         Camera2D m_camera; 
         b2World m_world;
+        
         SceneContactListener m_contact_listener;
+        ScenePlatformSpawner m_platform_spawner;
+
         float m_accumulator = 0.0f;
         std::vector<std::unique_ptr<BaseObject>> m_objects;
+        // These functions are called during update and exist just to divide logic into separate functions.
+        void PhysicsUpdate();
 };

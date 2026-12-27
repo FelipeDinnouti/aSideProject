@@ -2,6 +2,7 @@
 
 #include <box2d/box2d.h>
 #include "base_object/BaseObject.h"
+#include "raylib.h"
 
 class Player : public BaseObject {
     public:
@@ -22,4 +23,7 @@ class Player : public BaseObject {
         float m_current_dash_cooldown = 0.0f;
         float m_dash_cooldown = 1.5f;
         float m_dash_duration = 0.21f;
+
+        b2Vec2 trailing_target;
+        
 };

@@ -10,7 +10,7 @@ Wall::Wall(Scene& t_scene, b2Vec2 t_halfSize, b2Vec2 t_position) : BaseObject(t_
         })
 {
     m_object_type = ObjectType::Wall; 
-    std::cout << "Wall Instantiated" << std::endl;  
+    // std::cout << "Wall Instantiated" << std::endl;  
 }
 
 void Wall::Draw() {

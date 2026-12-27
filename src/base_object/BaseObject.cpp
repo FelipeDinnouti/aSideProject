@@ -38,7 +38,7 @@ BaseObject::BaseObject(Scene& scene, const Desc& desc) {
 
     m_body->CreateFixture(&fixtureDef);
 
-    std::cout << "Generic object instantiated with fixture pointer: " << &m_body->GetFixtureList()[0] << std::endl;
+   // std::cout << "Generic object instantiated with fixture pointer: " << &m_body->GetFixtureList()[0] << std::endl;
 }
 
 BaseObject::~BaseObject() {
@@ -58,7 +58,12 @@ b2Vec2 BaseObject::GetPosition() {
 void BaseObject::Draw() {
         using namespace bootstrap::core::config;
         
-        DrawRectangle((m_body->GetPosition().x-halfSize.x)*SCALE, WINDOW_HEIGHT-(m_body->GetPosition().y+halfSize.y)*SCALE, 2*halfSize.x*SCALE, 2*halfSize.y*SCALE, RED);
+        DrawRectangle((
+                m_body->GetPosition().x-halfSize.x)*SCALE, 
+                WINDOW_HEIGHT-(m_body->GetPosition().y+halfSize.y)*SCALE, 
+                2*halfSize.x*SCALE, 
+                2*halfSize.y*SCALE, 
+                RED);
 }
 
 ObjectType BaseObject::GetType() {

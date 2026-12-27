@@ -1,6 +1,6 @@
-
 #include <utility>
 #include <memory>
+#include <iostream>
 
 #include "raylib.h"
 #include <box2d/box2d.h>
@@ -8,10 +8,12 @@
 #include "core/Physics.h"
 #include "core/Config.h"
 #include "scene/Scene.h"
+#include "scene/ScenePlatformSpawner.h"  
 
 Scene::Scene() :
     m_world(bootstrap::core::physics::GRAVITY),
-    m_contact_listener(this) 
+    m_contact_listener(this),
+    m_platform_spawner(this)
 {
     m_world.SetContactListener(&m_contact_listener);
     
@@ -20,9 +22,12 @@ Scene::Scene() :
     m_camera = Camera2D{};
     m_camera.offset = (Vector2){ WINDOW_WIDTH/2.0f, -WINDOW_HEIGHT/2.0f };
     m_camera.zoom = 1.0f;
+
+    m_platform_spawner.FirstPlatformSpawn();
 }
 
-void Scene::Update() {
+
+void Scene::PhysicsUpdate() {
     namespace physics = bootstrap::core::physics;
  
     float delta = GetFrameTime();
@@ -38,7 +43,7 @@ void Scene::Update() {
         
         // Update each object once
         for (auto& obj : m_objects) {
-            obj->Update(delta);
+            obj->Update(physics::TIME_STEP);
         }
 
         m_world.Step(physics::TIME_STEP, physics::VELOCITY_ITERATIONS, physics::POSITION_ITERATIONS);
@@ -46,18 +51,15 @@ void Scene::Update() {
     }
 }
 
+void Scene::Update() {
+    PhysicsUpdate();
+    m_platform_spawner.Update();
+}
+
 void Scene::Draw() {
     for (auto& obj : m_objects) {
         obj->Draw();
     }
-}
-
-b2World& Scene::GetWorld() {
-    return m_world;
-}
-
-Camera2D& Scene::GetCamera() {
-    return m_camera;
 }
 
 void Scene::Add(std::unique_ptr<BaseObject> obj) {
@@ -70,4 +72,19 @@ BaseObject* Scene::GetObjectFromFixture(b2Fixture* fixture) {
 
 std::vector<std::unique_ptr<BaseObject>>& Scene::GetObjects() {
     return m_objects;
+}
+
+
+// Getters
+
+b2World& Scene::GetWorld() {
+    return m_world;
+}
+
+Camera2D& Scene::GetCamera() {
+    return m_camera;
+}
+
+const ScenePlatformSpawner& Scene::GetPlatformSpawner() {
+    return m_platform_spawner;
 }

@@ -118,6 +118,7 @@ set(GAME_SOURCES
     src/wall/Wall.cpp
     src/scene/Scene.cpp
     src/scene/SceneContactListener.cpp
+    src/scene/ScenePlatformSpawner.cpp
 )
 
 add_library(game_objects OBJECT
