@@ -15,6 +15,7 @@ class Scene {
         Scene();
         void Add(std::unique_ptr<BaseObject> obj);
         void Update();
+        void PostPhysics(); // runs AFTER physics simulation. 
         void Draw();
         void Close(); // Destroys the world and all associated objects. Could be used to reset everything, so the Scene object itself stays intact.
 

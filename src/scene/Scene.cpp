@@ -49,11 +49,17 @@ void Scene::PhysicsUpdate() {
         m_world.Step(physics::TIME_STEP, physics::VELOCITY_ITERATIONS, physics::POSITION_ITERATIONS);
         m_accumulator -= physics::TIME_STEP;
     }
+
+    // Physics steps applied, run post physics for each object
+    for (auto& obj : m_objects) {
+        obj->PostPhysics(GetFrameTime());
+    }
 }
 
 void Scene::Update() {
     PhysicsUpdate();
     m_platform_spawner.Update();
+    
 }
 
 void Scene::Draw() {

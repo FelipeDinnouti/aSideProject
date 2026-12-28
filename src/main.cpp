@@ -39,7 +39,6 @@ int main(void)
 
         BeginMode2D(scene.GetCamera());
         scene.Draw();
-
         EndMode2D();
     
         ++frame_counter;

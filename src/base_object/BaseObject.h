@@ -10,6 +10,7 @@ class Scene; // Forward declaration
 class BaseObject {
 public:
     virtual void Update(float delta);
+    virtual void PostPhysics(float delta);
     virtual void Draw();
 
     struct Desc {

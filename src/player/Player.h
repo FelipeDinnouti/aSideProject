@@ -8,6 +8,7 @@ class Player : public BaseObject {
     public:
         explicit Player(Scene& scene);
         void Update(float delta) override;
+        void PostPhysics(float delta) override;
         void Draw() override;
    
         void SetGrounded(bool value);
@@ -23,6 +24,8 @@ class Player : public BaseObject {
         float m_current_dash_cooldown = 0.0f;
         float m_dash_cooldown = 1.5f;
         float m_dash_duration = 0.21f;
+        b2Vec2 m_dash_start_position;
+        Vector2 m_camera_target;
 
         b2Vec2 trailing_target;
         

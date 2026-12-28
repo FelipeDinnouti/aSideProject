@@ -50,6 +50,10 @@ void BaseObject::Update(float _delta) {
 
 }
 
+void BaseObject::PostPhysics(float _delta ){
+
+}
+
 b2Vec2 BaseObject::GetPosition() {
     return m_body->GetPosition();
 }
