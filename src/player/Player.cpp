@@ -48,19 +48,7 @@ void Player::Update(float delta) {
     b2Vec2 body_velocity = m_body->GetLinearVelocity();
 
     // Applying drag
-    
-    /*
-    if (std::abs(body_velocity.x) > speed_clamp) {
-        float velocity_excess =  std::abs(body_velocity.x)-speed_clamp;
-        float drag_scalar = DRAG_CONSTANT*velocity_excess*velocity_excess; // velocity_excess squared
-        
-        float drag_direction = (body_velocity.x > 0.0f) ? -1.0f : 1.0f;
 
-        m_body->ApplyForceToCenter(b2Vec2{drag_scalar*drag_direction, 0.0f}, true);
-    }
-*/
-
-    // do NOT leave magic numbers here
     if (std::abs(body_velocity.x) > BASE_MOVE_SPEED_LOWER_CLAMP) {
         float excess = std::abs(body_velocity.x)-BASE_MOVE_SPEED_LOWER_CLAMP;
         float range = BASE_MOVE_SPEED_UPPER_CLAMP-BASE_MOVE_SPEED_LOWER_CLAMP; // upperbound - lowerbound
@@ -72,9 +60,6 @@ void Player::Update(float delta) {
     }
 
     // ### Input Handling
-
-    // Camera behavior that may be altered by input
-    float lead_multiplier = 2.0f;
 
     // Lateral Movement - Future controller support and generally cleaner, movement is -1.0f ... 1.0f
     float lateral_movement = 0.0f;
@@ -127,8 +112,7 @@ void Player::Update(float delta) {
    // Updating camera positon
    using bootstrap::core::config::SCALE;
 
-    b2Vec2 target_adjustment = b2Vec2{0.0f, 0.0f};
-    
+    b2Vec2 target_adjustment = b2Vec2{0.0f, 0.0f};    
 
     if (m_current_dash_cooldown > (m_dash_cooldown - 0.16f)) {
     //    target_adjustment  = (m_body->GetPosition()-m_dash_start_position);
@@ -139,12 +123,6 @@ void Player::Update(float delta) {
        std::lerp(trailing_target.y, (m_body->GetPosition().y+target_adjustment.y)*SCALE, 8.0f*delta) 
    };
 
-    b2Vec2 lead = SCALE*m_body->GetPosition() - trailing_target;
-
-   m_camera_target = Vector2{SCALE*m_body->GetPosition().x, -SCALE*m_body->GetPosition().y};
-
-
-    // camera.target = Vector2{trailing_target.x+(lead_multiplier*lead.x), -(trailing_target.y+(lead_multiplier*lead.y))};
 }
 
 void Player::PostPhysics(float delta)
@@ -152,8 +130,12 @@ void Player::PostPhysics(float delta)
     using bootstrap::core::config::SCALE;
     Camera2D& camera = m_scene->GetCamera();
 
-    camera.target = Vector2{SCALE*m_body->GetPosition().x, -SCALE*m_body->GetPosition().y};
+    b2Vec2 lead = SCALE*m_body->GetPosition() - trailing_target;
+    float lead_multiplier = 2.0f;
 
+    // camera.target = Vector2{SCALE*m_body->GetPosition().x, -SCALE*m_body->GetPosition().y};
+
+    camera.target = Vector2{trailing_target.x+(lead_multiplier*lead.x), -(trailing_target.y+(lead_multiplier*lead.y))};
 }
 
 void Player::Draw()
