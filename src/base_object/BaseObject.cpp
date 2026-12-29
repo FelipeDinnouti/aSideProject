@@ -46,7 +46,11 @@ BaseObject::~BaseObject() {
 }
 
 // Definition is required, even if It's empty.
-void BaseObject::Update(float _delta) {
+void BaseObject::FrameUpdate(float _delta) {
+
+}
+
+void BaseObject::PhysicsUpdate(float _delta) {
 
 }
 

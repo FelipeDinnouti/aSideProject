@@ -26,6 +26,9 @@ Scene::Scene() :
     m_platform_spawner.FirstPlatformSpawn();
 }
 
+void Scene::FrameUpdate() {
+
+}
 
 void Scene::PhysicsUpdate() {
     namespace physics = bootstrap::core::physics;
@@ -43,13 +46,16 @@ void Scene::PhysicsUpdate() {
         
         // Update each object once
         for (auto& obj : m_objects) {
-            obj->Update(physics::TIME_STEP);
+            obj->PhysicsUpdate(physics::TIME_STEP);
         }
 
         m_world.Step(physics::TIME_STEP, physics::VELOCITY_ITERATIONS, physics::POSITION_ITERATIONS);
         m_accumulator -= physics::TIME_STEP;
     }
 
+}
+
+void Scene::PostPhysics() {
     // Physics steps applied, run post physics for each object
     for (auto& obj : m_objects) {
         obj->PostPhysics(GetFrameTime());
@@ -57,9 +63,12 @@ void Scene::PhysicsUpdate() {
 }
 
 void Scene::Update() {
+    FrameUpdate();
+
     PhysicsUpdate();
     m_platform_spawner.Update();
     
+    PostPhysics(); 
 }
 
 void Scene::Draw() {

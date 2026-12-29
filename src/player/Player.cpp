@@ -40,8 +40,11 @@ void Player::Collided(BaseObject* other) {
     }
 }
 
+void Player::FrameUpdate(float delta) {
 
-void Player::Update(float delta) {
+}
+
+void Player::PhysicsUpdate(float delta) {
     using namespace bootstrap::core::physics;  
 
     // Speed clamp
@@ -74,12 +77,11 @@ void Player::Update(float delta) {
         vertical_movement = -1.0f;
     } else if (IsKeyDown(KEY_W)) {
         vertical_movement = 1.0f;
-    }
-   
+    } 
     
     b2Vec2 normalized_movement = b2Vec2{lateral_movement, vertical_movement};
 ;   normalized_movement.Normalize();
-    // FIXME: Cannot change directions when going over the speed limit- that should be allowed. Fix this
+    
     if (lateral_movement!=0.0f) {
         this->m_body->ApplyForceToCenter(b2Vec2{BASE_MOVE_FORCE*lateral_movement, 0.0f}, true);
     }

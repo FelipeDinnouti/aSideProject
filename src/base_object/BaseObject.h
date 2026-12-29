@@ -9,8 +9,10 @@ class Scene; // Forward declaration
 
 class BaseObject {
 public:
-    virtual void Update(float delta);
-    virtual void PostPhysics(float delta);
+    virtual void FrameUpdate(float delta); // Guaranteed to run once per frame
+    virtual void PhysicsUpdate(float delta); // Attached to the physics step update, right before physics update
+    virtual void PostPhysics(float delta); // Guaranteed to run once per frame update, right after the last physics update
+
     virtual void Draw();
 
     struct Desc {

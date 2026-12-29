@@ -13,9 +13,8 @@
 class Scene {
     public:
         Scene();
-        void Add(std::unique_ptr<BaseObject> obj);
+        void Add(std::unique_ptr<BaseObject> obj); 
         void Update();
-        void PostPhysics(); // runs AFTER physics simulation. 
         void Draw();
         void Close(); // Destroys the world and all associated objects. Could be used to reset everything, so the Scene object itself stays intact.
 
@@ -38,5 +37,7 @@ class Scene {
         float m_accumulator = 0.0f;
         std::vector<std::unique_ptr<BaseObject>> m_objects;
         // These functions are called during update and exist just to divide logic into separate functions.
+        void FrameUpdate();
         void PhysicsUpdate();
+        void PostPhysics();
 };

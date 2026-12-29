@@ -7,7 +7,9 @@
 class Player : public BaseObject {
     public:
         explicit Player(Scene& scene);
-        void Update(float delta) override;
+
+        void FrameUpdate(float delta) override;
+        void PhysicsUpdate(float delta) override;
         void PostPhysics(float delta) override;
         void Draw() override;
    
