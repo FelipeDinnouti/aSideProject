@@ -11,6 +11,7 @@ class Player : public BaseObject {
         void FrameUpdate(float delta) override;
         void PhysicsUpdate(float delta) override;
         void PostPhysics(float delta) override;
+
         void Draw() override;
    
         void SetGrounded(bool value);
@@ -29,6 +30,6 @@ class Player : public BaseObject {
         b2Vec2 m_dash_start_position;
         Vector2 m_camera_target;
 
-        b2Vec2 trailing_target;
+        b2Vec2 trailing_target = b2Vec2{0.0f, 0.0f};
         
 };

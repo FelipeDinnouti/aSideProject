@@ -23,15 +23,17 @@ int ScenePlatformSpawner::GetCurrentLandmarkPosition() {
 }
 
 
-void ScenePlatformSpawner::SpawnPlatform(bool toRight = true) {   
+void ScenePlatformSpawner::SpawnPlatform(bool toRight = true, bool cleanup = true) {   
     // 1. Choose number of platforms in this given landmark
     // 2. Place one platform at a time, checking if it does not overlap. 
-    // 3. Finish
+    // 3. Cleanup a landmark on the other end 
+    // 4. Finish
 
     std::random_device rd; 
     std::mt19937 gen(rd());
     std::uniform_int_distribution<int> platform_count_generator(3, 6);
-    const int platform_count = platform_count_generator(gen);
+    // const int platform_count = platform_count_generator(gen);
+    const int platform_count = 1;
 
     std::uniform_real_distribution<float> x_offset(-2.0f, 2.0f);
     std::uniform_real_distribution<float> y_offset(-0.5f, 16.0f);
@@ -75,6 +77,23 @@ void ScenePlatformSpawner::SpawnPlatform(bool toRight = true) {
         platform_register.push_front(platform_list);
     }
 
+    if (cleanup) {
+        std::vector<Wall*> cleanup_target; 
+
+        if (toRight) {           
+            for (Wall* ptr : platform_register.front()) {
+                m_scene->Remove(ptr); // Frees memory for this wall
+            }
+            platform_register.front().clear();
+            platform_register.pop_front();
+        } else {
+            for (Wall* ptr : platform_register.back()) {
+                m_scene->Remove(ptr); // Frees memory for this wall
+            }
+            platform_register.back().clear();
+            platform_register.pop_back();
+        }
+    }
 }
 
 void ScenePlatformSpawner::Update() {
@@ -83,6 +102,7 @@ void ScenePlatformSpawner::Update() {
 
     if (current_position != m_last_landmark_position) {
         std::cout << "changed: " << current_position << std::endl;
+        std::cout << "platforms at given time: " << platform_register.size() << std::endl;
     }
 
     if (current_position>m_last_landmark_position) {
@@ -99,7 +119,7 @@ void ScenePlatformSpawner::FirstPlatformSpawn() {
     // 2n+1 platforms
     for (int i = 0; i<(2*m_render_distance + 1); ++i) {
         // Spawns n+1 platforms to right, and n platforms to left 
-        SpawnPlatform(i<=m_render_distance);
+        SpawnPlatform(i<=m_render_distance, false);
 
     }
 

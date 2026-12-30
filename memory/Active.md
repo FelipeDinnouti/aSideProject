@@ -19,7 +19,11 @@ After that we close procedural platforms and move on to polishing controls, impl
 I can already start drawing pixelart and figuring that out which would be interesting.
 
 Just finished polishing the camera instead of actually implementing combat. 
-There is still one last polish the agent proposed, but that will be left for tomorrow
+
+Now currently implementing platform despawns
+Platforms are not despawning correctly - multiple platforms spawning at the same landmark. There is some action going on but its not being all cleared.
+
+
 With the last camera polish and platform despawn implemented, no excuse to already start implementing combat. 
 
 

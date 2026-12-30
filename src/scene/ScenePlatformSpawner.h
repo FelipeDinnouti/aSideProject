@@ -24,7 +24,7 @@ class ScenePlatformSpawner {
         // Where all platforms are bookept. Each index in the deque is a given landmark position. 
         std::deque<std::vector<Wall*>> platform_register;
 
-        void SpawnPlatform(bool isNext);
+        void SpawnPlatform(bool toRight, bool cleanup);
         int m_platforms_per_landmark = 3;
         int m_render_distance = 2; // How many landmarks are rendered - RADIUS!!
         float m_landmark_spacing = 8.0f;

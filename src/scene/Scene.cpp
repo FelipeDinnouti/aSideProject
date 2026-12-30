@@ -27,7 +27,6 @@ Scene::Scene() :
 }
 
 void Scene::FrameUpdate() {
-
 }
 
 void Scene::PhysicsUpdate() {
@@ -79,6 +78,20 @@ void Scene::Draw() {
 
 void Scene::Add(std::unique_ptr<BaseObject> obj) {
     m_objects.push_back(std::move(obj)); 
+}
+
+void Scene::Remove(BaseObject* ptr) {
+    int i = 0;
+    for (auto& obj : m_objects) {
+        if (obj.get() != ptr) { 
+            ++i;
+            continue; 
+        }
+        
+        obj.reset();
+        m_objects.erase(m_objects.begin() + i);
+        break;
+    }
 }
 
 BaseObject* Scene::GetObjectFromFixture(b2Fixture* fixture) {
