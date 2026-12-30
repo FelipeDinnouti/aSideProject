@@ -26,7 +26,9 @@ class ScenePlatformSpawner {
 
         void SpawnPlatform(bool toRight, bool cleanup);
         int m_platforms_per_landmark = 3;
-        int m_render_distance = 2; // How many landmarks are rendered - RADIUS!!
+        int m_render_distance = 8; // How many landmarks are rendered - RADIUS!!
+        int m_current_left_bound = 0;
+        int m_current_right_bound = 0;
         float m_landmark_spacing = 8.0f;
         float m_landmark_height = 6.0f;
 

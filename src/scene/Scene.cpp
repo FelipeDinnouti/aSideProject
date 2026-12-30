@@ -20,8 +20,11 @@ Scene::Scene() :
     using namespace bootstrap::core::config;
 
     m_camera = Camera2D{};
-    m_camera.offset = (Vector2){ WINDOW_WIDTH/2.0f, -WINDOW_HEIGHT/2.0f };
     m_camera.zoom = 1.0f;
+    m_camera.offset = (Vector2){ 
+        (WINDOW_WIDTH/2.0f),
+        -(WINDOW_HEIGHT/2.0f)
+    };
 
     m_platform_spawner.FirstPlatformSpawn();
 }

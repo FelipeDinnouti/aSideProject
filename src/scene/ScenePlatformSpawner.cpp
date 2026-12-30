@@ -45,11 +45,18 @@ void ScenePlatformSpawner::SpawnPlatform(bool toRight = true, bool cleanup = tru
     int distance = (platform_register.size()-1); 
 
     // current_landmark*spacing + distance*spacing = spacing * (current_landmark + distance)
-    float landmark_position =  toRight ?   
-        m_landmark_spacing  * (GetCurrentLandmarkPosition() + distance + 1) :
-        m_landmark_spacing * (GetCurrentLandmarkPosition() - distance + 1);
+    int landmark_index = toRight ? m_current_right_bound+1 : m_current_left_bound;
+    float landmark_position = m_landmark_spacing * landmark_index;
+    
+    if (toRight) {
+        ++m_current_right_bound;
+    } else {
+        --m_current_left_bound;
+    }
 
-    std::cout << landmark_position << std::endl;
+    std::cout << "---" << std::endl;
+    std::cout << "spawning at: " << landmark_index << std::endl;
+    std::cout << "player at: " << GetCurrentLandmarkPosition() << std::endl;
 
     std::vector<Wall*> platform_list;
     
@@ -86,12 +93,14 @@ void ScenePlatformSpawner::SpawnPlatform(bool toRight = true, bool cleanup = tru
             }
             platform_register.front().clear();
             platform_register.pop_front();
+            ++m_current_left_bound;
         } else {
             for (Wall* ptr : platform_register.back()) {
                 m_scene->Remove(ptr); // Frees memory for this wall
             }
             platform_register.back().clear();
             platform_register.pop_back();
+            --m_current_right_bound;
         }
     }
 }
@@ -99,11 +108,6 @@ void ScenePlatformSpawner::SpawnPlatform(bool toRight = true, bool cleanup = tru
 void ScenePlatformSpawner::Update() {
     // 1. Keep track of the quantized player position.
     int current_position = GetCurrentLandmarkPosition();
-
-    if (current_position != m_last_landmark_position) {
-        std::cout << "changed: " << current_position << std::endl;
-        std::cout << "platforms at given time: " << platform_register.size() << std::endl;
-    }
 
     if (current_position>m_last_landmark_position) {
         SpawnPlatform();
