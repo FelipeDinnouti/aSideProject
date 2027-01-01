@@ -31,5 +31,11 @@ class Player : public BaseObject {
         Vector2 m_camera_target;
 
         b2Vec2 trailing_target = b2Vec2{0.0f, 0.0f};
+
+        // Private methods
         
+        void UpdateCamera(float delta);
+        void ApplyMovement(float delta);
+        void ApplyDrag(float delta);
+
 };

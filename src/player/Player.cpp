@@ -44,14 +44,13 @@ void Player::FrameUpdate(float delta) {
 
 }
 
-void Player::PhysicsUpdate(float delta) {
+void Player::ApplyDrag(float delta) {
+    // Applying drag
     using namespace bootstrap::core::physics;  
 
     // Speed clamp
     b2Vec2 body_velocity = m_body->GetLinearVelocity();
-
-    // Applying drag
-
+    
     if (std::abs(body_velocity.x) > BASE_MOVE_SPEED_LOWER_CLAMP) {
         float excess = std::abs(body_velocity.x)-BASE_MOVE_SPEED_LOWER_CLAMP;
         float range = BASE_MOVE_SPEED_UPPER_CLAMP-BASE_MOVE_SPEED_LOWER_CLAMP; // upperbound - lowerbound
@@ -62,9 +61,12 @@ void Player::PhysicsUpdate(float delta) {
         m_body->ApplyForceToCenter(b2Vec2{BASE_MOVE_FORCE*drag_direction*proportional, 0.0f}, true);
     }
 
-    // ### Input Handling
+}
 
-    // Lateral Movement - Future controller support and generally cleaner, movement is -1.0f ... 1.0f
+void Player::ApplyMovement(float delta) {
+    using namespace bootstrap::core::physics;  
+
+        // Lateral Movement - Future controller support and generally cleaner, movement is -1.0f ... 1.0f
     float lateral_movement = 0.0f;
     if (IsKeyDown(KEY_A)) {
         lateral_movement = -1.0f;
@@ -110,7 +112,10 @@ void Player::PhysicsUpdate(float delta) {
    } else if (m_current_dash_cooldown < 0) {
         m_current_dash_cooldown = 0;
    }
+}
 
+// Runs on PostPhysics
+void Player::UpdateCamera(float delta) {
    // Updating camera positon
    using bootstrap::core::config::SCALE;
 
@@ -125,11 +130,6 @@ void Player::PhysicsUpdate(float delta) {
        std::lerp(trailing_target.y, (m_body->GetPosition().y+target_adjustment.y)*SCALE, 8.0f*delta) 
    };
 
-}
-
-void Player::PostPhysics(float delta)
-{
-    using bootstrap::core::config::SCALE;
     Camera2D& camera = m_scene->GetCamera();
 
     b2Vec2 lead = SCALE*m_body->GetPosition() - trailing_target;
@@ -140,11 +140,24 @@ void Player::PostPhysics(float delta)
     camera.target = Vector2{trailing_target.x+(lead_multiplier*lead.x), -(trailing_target.y+(lead_multiplier*lead.y))};
 }
 
+void Player::PhysicsUpdate(float delta) {
+    using namespace bootstrap::core::physics;  
+
+    ApplyDrag(delta);
+    ApplyMovement(delta);
+
+}
+
+void Player::PostPhysics(float delta)
+{
+    UpdateCamera(delta);
+
+}
+
 void Player::Draw()
 {
     using namespace bootstrap::core::config;
     
-
     // Draw itself
     Color color = RED;
     if (m_current_dash_cooldown > m_dash_cooldown-0.2f) {
@@ -158,9 +171,4 @@ void Player::Draw()
             2*halfSize.y*SCALE, 
             color
             );
- 
-    DrawText("hello", 10, 50, 50, WHITE); 
-    DrawText(std::to_string(m_body->GetLinearVelocity().x).c_str(), 800, 300, 30, WHITE); 
-
-    
 }

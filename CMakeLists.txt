@@ -119,6 +119,7 @@ set(GAME_SOURCES
     src/scene/Scene.cpp
     src/scene/SceneContactListener.cpp
     src/scene/ScenePlatformSpawner.cpp
+    src/enemy/Enemy.cpp
 )
 
 add_library(game_objects OBJECT

@@ -7,6 +7,7 @@
 #include <box2d/box2d.h>
 
 #include "player/Player.h"
+#include "enemy/Enemy.h"
 #include "wall/Wall.h"
 #include "scene/Scene.h"
 
@@ -25,6 +26,7 @@ int main(void)
     scene.Add(std::make_unique<Player>(scene));
     scene.Add(std::make_unique<Wall>(scene, b2Vec2{1000.0f, 1.0f}, b2Vec2{4.0f, 2.0f}));
     scene.Add(std::make_unique<Wall>(scene, b2Vec2{0.2f, 6.0f}, b2Vec2{0.0f, 4.0f}));
+    scene.Add(std::make_unique<Enemy>(scene));
 
     int frame_counter = 0;
 

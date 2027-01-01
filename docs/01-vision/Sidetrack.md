@@ -1,0 +1,1 @@
+Instead of making infinite parallel platforms, make infinite vertical platforms and the game is simply going upwards and dodging projectiles or something. This is a much simpler and clearer game idea than a roguelike. I'll probably fork this repository at some point to implement it.

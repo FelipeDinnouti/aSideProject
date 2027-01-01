@@ -3,7 +3,7 @@
 #include <box2d/box2d.h>
 
 // Static objects regenerate jump when stepped on. 
-enum class ObjectType { Player, Wall, BaseObject};
+enum class ObjectType { Player, Enemy, Wall, BaseObject};
 
 class Scene; // Forward declaration
 
